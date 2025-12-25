@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flipkart Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background-color: #2874f0;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-count {
+      background: white;
+      color: #2874f0;
+      padding: 0.3rem 0.7rem;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .product img {
+      max-width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .product h3 {
+      margin: 0.5rem 0;
+    }
+
+    .product button {
+      background-color: #2874f0;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .product button:hover {
+      background-color: #0b5be0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Flipkart Clone</h1>
+    <div>
+      🛒 Cart: <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <style>
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color:black;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  padding: 12px 16px;
+  z-index: 1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+</style>
+
+<div class="dropdown">
+  <span>Search shoppee</span>
+  <div class="dropdown-content">
+    <p>Women</p>
+    <p>Men</p>
+    <p>Kids</p>
+    <p>toys</p>
+  </div>
+</div>
+  </header>
+
+  <main class="products" id="productList">
+    <!-- Products will be added here by JavaScript -->
+  </main>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Smartphone', price: 29999, image: 'https://via.placeholder.com/200x150?text=Smartphone' },
+      { id: 2, name: 'Laptop', price: 59999, image: 'https://via.placeholder.com/200x150?text=Laptop' },
+      { id: 3, name: 'Headphones', price: 1999, image: 'https://via.placeholder.com/200x150?text=Headphones' },
+      { id: 4, name: 'Camera', price: 45999, image: 'https://via.placeholder.com/200x150?text=Camera' },
+    ];
+
+    const productList = document.getElementById('productList');
+    const cartCount = document.getElementById('cartCount');
+    let cart = [];
+
+    products.forEach(product => {
+      const div = document.createElement('div');
+      div.className = 'product';
+      div.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>₹${product.price}</p>
+        <button onclick="addToCart(${product.id})">Add to Cart</button>
+      `;
+      productList.appendChild(div);
+    });
+
+    function addToCart(productId) {
+      cart.push(productId);
+      cartCount.innerText = cart.length;
+    }
+  </script>
+
+</body>
+</html>
